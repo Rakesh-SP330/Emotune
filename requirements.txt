@@ -1,0 +1,14 @@
+torch
+torchvision
+torchaudio
+opencv-python
+pandas
+numpy
+matplotlib
+seaborn
+fastapi
+uvicorn
+spotipy
+python-dotenv
+python-multipart
+google-generativeai

@@ -1,0 +1,5 @@
+backend:
+python -m backend.src.app
+
+frontend:
+npm run dev
