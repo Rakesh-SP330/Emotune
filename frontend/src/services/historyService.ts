@@ -19,6 +19,7 @@ export const saveEmotion = async (userId: string, emotion: string, confidence: n
         });
     } catch (error) {
         console.error("Error saving emotion history:", error);
+        throw error;
     }
 };
 

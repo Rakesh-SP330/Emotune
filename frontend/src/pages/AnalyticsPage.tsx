@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { User } from 'firebase/auth';
 import { getHistory, type EmotionRecord } from '../services/historyService';
-import MoodChart from '../components/MoodChart';
+import AnalyticsCharts from '../components/AnalyticsCharts';
 import { ArrowLeft, BarChart2, Calendar, Clock, Activity, LogOut } from 'lucide-react';
 import { format } from 'date-fns';
 import { signOut } from 'firebase/auth';
@@ -79,14 +79,15 @@ export default function AnalyticsPage({ user }: AnalyticsPageProps) {
                         <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : (
-                    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
 
                         {/* Chart Section */}
-                        <section className="bg-gray-900/50 border border-white/10 rounded-3xl p-6 shadow-xl backdrop-blur-md">
-                            <h2 className="text-xl font-semibold mb-6">Mood Trend (Last 50 Scans)</h2>
-                            <div className="h-[400px]">
-                                <MoodChart history={history} />
-                            </div>
+                        <section>
+                            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                                <Activity className="text-indigo-400" />
+                                Mood Trends
+                            </h2>
+                            <AnalyticsCharts history={history} />
                         </section>
 
                         {/* History Table */}
